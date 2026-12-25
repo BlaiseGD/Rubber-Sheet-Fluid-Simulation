@@ -7,8 +7,8 @@ DEP    := $(OBJ:.o=.d)
 
 RAYLIB := $(shell brew --prefix raylib)
 
-CFLAGS  := -Wall -Wextra -g -Iinclude -I$(RAYLIB)/include -MMD -MP
-LDFLAGS := -L$(RAYLIB)/lib
+CFLAGS  := -Wall -Wextra -fsanitize=address,undefined -g -Iinclude -I$(RAYLIB)/include -MMD -MP
+LDFLAGS := -fsanitize=address,undefined -L$(RAYLIB)/lib
 LDLIBS  := -lraylib -lm -framework OpenGL -framework Cocoa -framework IOKit -framework CoreVideo
 
 all: $(TARGET)

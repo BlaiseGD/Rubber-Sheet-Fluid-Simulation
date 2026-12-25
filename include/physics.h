@@ -13,4 +13,4 @@
 #endif
 
 
-float travelingWave(float x, float t, float amplitude, float wavelength, float frequency);
+float planeWaveXY(float x, float y, float t, float amplitude, float wavelength, float frequency, float theta);

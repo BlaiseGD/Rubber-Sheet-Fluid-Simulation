@@ -5,7 +5,8 @@
 #include "body.h"
 #include "grid.h"
 
-void drawMesh(const Grid *g); //draws mesh
+void drawMesh();
 void drawBody(const Body *b);
+void drawWave(const Grid *g);
 
 #endif
