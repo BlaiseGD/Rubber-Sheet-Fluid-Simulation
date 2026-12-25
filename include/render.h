@@ -3,8 +3,9 @@
 #pragma once
 
 #include "body.h"
+#include "grid.h"
 
-void drawMesh(); //draws mesh
+void drawMesh(const Grid *g); //draws mesh
 void drawBody(const Body *b);
 
 #endif

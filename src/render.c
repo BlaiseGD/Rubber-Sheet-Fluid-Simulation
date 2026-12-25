@@ -22,9 +22,9 @@ void drawBody(const Body *b){
 }
 
 
-void drawMesh(){
+void drawMesh(const Grid *g){
 	rlPushMatrix();
 	rlRotatef(90.0f, 1.0f, 0.0f, 0.0f);
-	DrawGrid(10, 1.0f); //how the grid is subdivided, distance between each subdivision (10x10, 1.0 spacing)
+	DrawGrid(g->gridDim, 1.0f); //how the grid is subdivided, distance between each subdivision (10x10, 1.0 spacing)
 	rlPopMatrix();
 }
