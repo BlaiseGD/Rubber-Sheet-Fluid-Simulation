@@ -11,9 +11,9 @@
 
 int main(void){
 
-	//TODO: START IMPLEMENTING GAUSSIAN BUMP
-	const int SCREEN_WIDTH = 1920;
-	const int SCREEN_HEIGHT = 1080;
+	//TODO: MAKE GAUSSIAN BUMP AT CLICK COORDS AND ADD RIPPLE FROM POINT SOURCE
+	const int SCREEN_WIDTH = 1600;
+	const int SCREEN_HEIGHT = 900;
 
 	const Vector3 origin = (Vector3){0.0f, 0.0f, 0.0f};
 
@@ -24,8 +24,8 @@ int main(void){
 	mainGrid.spacing = 1.0f;
 	mainGrid.gridArray = (float*)malloc(sizeof(float) * GRID_DIMENSION * GRID_DIMENSION);
 
-	float cameraX = 18.0f;
-	float cameraY = 18.0f;
+	float cameraX = 20.0f;
+	float cameraY = 22.0f;
 	float cameraZ = 20.0f;
 
 	Camera3D camera = {0};
@@ -57,7 +57,7 @@ int main(void){
 			camera.position = Vector3RotateByAxisAngle(camera.position, (Vector3){0.0f, 0.0f, 1.0f}, 15.0f*DEG2RAD);
 		}
 		if(IsKeyPressed(KEY_T)) theta += 15.0f;
-		if(IsKeyPressed(KEY_F11)) ToggleBorderlessWindowed();
+		if(IsKeyPressed(KEY_F11) || IsKeyPressed(KEY_F)) ToggleBorderlessWindowed();
 		if(IsKeyPressed(KEY_M)) toggleMesh = !toggleMesh;
 		BeginDrawing();
 		ClearBackground(RAYWHITE);
@@ -73,7 +73,9 @@ int main(void){
 			for(int i = 0; i < GRID_DIMENSION; i++){
 				for(int j = 0; j < GRID_DIMENSION; j++){
 					//higher resolution through higher grid dim val and higher # of pts per wavelength makes it look smoother
-					mainGrid.gridArray[i*GRID_DIMENSION + j] = planeWaveXY(toWorld(&mainGrid, i), toWorld(&mainGrid, j), GetTime(), 1, 16, 2, DEG2RAD*theta);
+					//mainGrid.gridArray[i*GRID_DIMENSION + j] = planeWaveXY(toWorld(&mainGrid, i), toWorld(&mainGrid, j), GetTime(), 1, 16, 2, DEG2RAD*theta);
+					//mainGrid.gridArray[i*GRID_DIMENSION + j] = gaussianBump(toWorld(&mainGrid, i), toWorld(&mainGrid, 15), toWorld(&mainGrid, j), toWorld(&mainGrid,15 ), 8, 2);
+					mainGrid.gridArray[i*GRID_DIMENSION + j] = huygensPrinciple(toWorld(&mainGrid, i), toWorld(&mainGrid, 15), toWorld(&mainGrid, j), toWorld(&mainGrid,15 ), GetTime(), 1, 8, 2);
 				}
 			}
 			//draw the sin curve

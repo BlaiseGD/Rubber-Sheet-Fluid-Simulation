@@ -9,7 +9,7 @@
 typedef struct{
 	int gridDim;
 	float spacing;		//spacing for world scaling
-	float* gridArray;	//declare the grid array with float values
+	float* gridArray;	//declare the grid array with float values. Stores heights for i, j coords
 	
 }Grid;
 

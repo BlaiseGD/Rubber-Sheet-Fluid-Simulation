@@ -14,3 +14,5 @@
 
 
 float planeWaveXY(float x, float y, float t, float amplitude, float wavelength, float frequency, float theta);
+float gaussianBump(float x, float x_0, float z, float z_0, float amp, float sigma);
+float huygensPrinciple(float x, float x_0, float y, float y_0, float t, float amplitude, float wavelength, float frequency);
